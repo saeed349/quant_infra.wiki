@@ -1,4 +1,5 @@
 Every aspect of Extract, Transform, and Load (ETL) operations unfolds seamlessly within Airflow. Below, I elucidate a straightforward flow illustrating the process of retrieving price updates from a vendor API and subsequently updating a table. While the example is demonstrated on Snowflake, it's noteworthy that the workflow remains comparably consistent in Databricks as well.
+
 ![image](https://github.com/saeed349/quant_infra/assets/17119819/9d4b8033-188c-446f-a1d7-4feee1c162ad)
 
 And with the historical data, we would have to create the resources initially before running above.
