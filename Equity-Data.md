@@ -61,7 +61,7 @@ This includes data from the balance sheet, income statement, ratios and other co
 [Here's](https://www.spglobal.com/marketintelligence/en/news-insights/research/point-in-time-vs-lagged-fundamentals) a great report from S&P global about the difference between PIT and Lagged PIT data. Also S&P is one of the few vendors that I have seen that provides some good quality PIT global fundamental [datasets](https://www.spglobal.com/marketintelligence/en/solutions/fundamental-data). 
 
 ### Tick data 
-There are multiple use for this data, you could use this for alpha research but I have seen it been used most at the execution side and for post trade analysis like transactional cost analysis and calculating VWAP. Polygon provide both trade and quotes (NBBO) from SIP feed. Another popular vendor that's used in this space is [Tickdata](https://www.tickdata.com/) and fortunately Quantconnect provides this dataset for US cash indices (taking away the pain of integrating Tickwrite).
+There are multiple use for this data, you could use this for alpha research but I have seen it been used most at the backtesting and execution analysis like transactional cost analysis and calculating VWAP. Polygon provide both trade and quotes (NBBO) from SIP feed. Another popular vendor that's used in this space is [Tickdata](https://www.tickdata.com/) and fortunately Quantconnect provides this dataset for US cash indices (taking away the pain of integrating Tickwrite). In our situation, I do most of my backtest in the Quantconnect cloud platform leveraging the granular data on the platform. 
 
 # Choosing the right identifier
 Ticker is what most people are used to using, but this is a nomenclature that mostly defined by the exchanges and it changes from venue to venue. 
@@ -101,10 +101,46 @@ Ferrari and Shell are good examples of this. Ferrari is Listed in both New York 
 One example of a company that changed its ticker symbol after a merger is DowDuPont Inc. In 2017, Dow Chemical and DuPont merged to form DowDuPont. Following the completion of the merger, DowDuPont underwent a restructuring and subsequently split into three separate companies: Dow Inc., DuPont de Nemours, Inc., and Corteva Inc. Each of these new entities has its own unique ticker symbol on the stock market. This is a common occurrence in mergers and demergers, where the resulting companies often adopt new ticker symbols reflecting their changed corporate identities.
 
 # Trading Universe
+Now that we have defined all our datasets, one of the first step in trading most long short strategies is creating a defining universe of stocks in which you can run your strategies on. And the criteria is often selecting most liquid stocks with above a certain market capitalization and ideally we would have a universe defined at the beginning of each month going back to the complete history we are interested in a point in time manner. A very rudimentary selection process is
+1. Everyday in the US equity market there are more than 10K symbols that are trading in the stock asset class. Out of there are common stock, ETF, ADR, Warrants, Rights and in our case we are only interested in single names, so common stock. 
+2. Then we need to select the primary listings (relevant more in foreign markets) and dual listings.
+3. Once we have that we can filter by market cap, eg: 100mn USD cutoff.
+4. And later we filter on the average dollar volume (closing price multiplied by total volume trader) over the last n number of days to make sure we are only selecting liquid instruments, eg: 1mn USD cutoff.
+Quantconnect [algorithm framework](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/overview) has even more advanced universe definition methods and would encourage you define that in your final strategy. But you can also define the above as course universe definition in your warehouse as an upstream process before calculating custom indicators or signals on a universe of stocks. 
 
-Type of shares - Dual listings - Multiple listings - Selecting primary listing - Market Cap - Dollar Volume traded.
+### Some other commonly used datasets for cash equity strategies
+ * Analyst estimates (detailed and consensus).
+ * Short interest and 13F datasets
+ * Factor models
+ * Ownership reports and other Company fillings (8K, 10Q) reports from SEC.
+ * Earnings transcripts analysis.
+ * News and sentiment data.
+ * Options data
 
+### Alternative data
+This is where the edge (or alpha) mostly lies and having worked in multiple data strategy teams over the years one thing I have learned is that time is money and being to iterate over ideas and datasets as quickly as possible is an important KPI of a successful data strategy initiative.
+And there are multiple aspects to a successful alternative data strategy process and here are few of those. 
+* Data Scouting - who are your partners, how often you meet with them, How do you maintain and grow that relationship.
+* Data evaluation and onboarding process - how long does it take you from identifying a potential dataset to testing it and what are the legal and compliance process involved in it and how can we expedite these processes.
+* Data engineering - how long does it take to integrate the dataset. 
+* Cross reference dataset - having a rich cross reference dataset makes it easier to integrate a wide range of alternative datasets.
 
+### Other Vendors
+* [Databento](https://databento.com/)
+Have a very unique pricing model that's by usage and opens up a lot of institutional grade datasets to retail traders.
+ * CME Futures pricing dataset
+ * NASDAQ TotalView - full order book data for equities.
 
+* [Intrinio](https://intrinio.com)
+Expensive than Polygon, but have more offerings and aimed at institutional investors. Has data sharing via Snowflake as an option. 
 
+* [Kibot](https://www.kibot.com/buy.aspx)
+Really cheap futures and equities pricing dataset, both EOD and intraday.
+
+### Institutional Vendors
+For all the core datasets mentioned in the beginning of this page, here are the most popular vendors in the institutional space that offers most of these datasets. The pricing of datasets from these vendors runs in the hundreds of thousands of dollars per year and for that reason its out of question for the retail clients. 
+* Bloomberg
+* S&P Global
+* Refinitiv
+* Factset
 
