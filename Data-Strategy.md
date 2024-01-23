@@ -1,1 +1,0 @@
-![](https://github.com/saeed349/Microservices-Based-Algorithmic-Trading-System/blob/master/public/images/architecture-cloud.png)
