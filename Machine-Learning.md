@@ -1,0 +1,14 @@
+I have tried ML for on different platforms. Now it all depends on what your requirement is. Do you want Automl, do you want a feature store etc…
+For me the biggest criteria was cheap powerful GPU. 
+Now the question was do you wanted a managed ML platform like AWS Sagemaker or GCP Vertex AI for you requirement. 
+Just comparing the price for a simple 16gb Nvidea GPU machines price (ml.g4dn.xlarge) on Sagemaker ($0.7364/hour) vs EC2 ($0.526/per hour) made me realized that managed service was not necessary for my requirement. And also sagemaker takes faster to provision and start. Whereas on-demand EC2 on are really quick to boot up, so the overall experience was also good on the bare metal. The only thing that was left was the package management on the bare metal machine. And for that [Lambdastack](https://lambdalabs.com/lambda-stack-deep-learning-software) + Anaconda is the real deal and I can install it on any linux machine and all my packages get managed automatically. And it has support for docker as well. Accessing GPU inside a container is a challenge and they have this part sorted out as well. Nowadays this is the only s/w stack that I use for ML. 
+
+Also Lambda Labs has far cheaper machines compared to AWS as well, so my go to GPU machine is on Lambda Labs unless I have free credits on AWS. I do use EC2 machines sometimes for inferences, but mostly when there's isn't any heavy utilization of GPUs.
+For comparison a 24 GB GPU instance (g5.8xlarge) cost $2.448/hour whereas a similar machine on Lambda Labs only cost $0.75/hour
+Also they are only the platforms out there that offers H100s and H200s, not that I use them, but good to know they are keeping up with the latest of technologies.
+
+[Mlflow](https://mlflow.org/) tracking got the basic experiment tracking sorted out along with a bunch of other MLOps tools, but [Weights and Biases](https://wandb.ai/site) was really a tool build for tracking deep learning experiments especially during the research phase, therefore it has a lot more research features. with W&B lets you take your experiment tracking and note taking to the next level
+Also, one great feature I found in W&B was the CPU and GPU usage for experiments, and this really helped me choose the right machines for the models that I was working with. 
+And especially in a problem like reinforcement learning, where simulation is a big part of the process, its critical to understand how the resource utilization is happening and this tools shines in that space. Also it has out of the box integration with some good frameworks like stable-baselines3.
+
+However I like the registry and serving feature in Mlflow better. And you can either host Mlflow or use the already hosted one in your Databricks deployement (you can track external experiments here as well).
