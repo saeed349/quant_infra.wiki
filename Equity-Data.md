@@ -82,6 +82,8 @@ Now even if we are using FIGI, we have FIGI at different hierarchies just like o
 What we are interested in the case of US cash equities is the composite FIGI as Quantconnect lets you traverse all these 4 identifiers to their Symbol for easy connection to their rest of their datasets and it automatically sends to the right venue based on the broker. Here composite FIGI is at the Security ID level in our above hierarchy. Below is an snippet from openFIGI that shows the composite FIGI and different Trading level FIGI for the ticker APPL and you can check it out using this [link](https://www.openfigi.com/search#!?simpleSearchString=Apple%20Inc&page=1&filters=NAME:..APPLE%20INC~SECURITY_TYP:..Common%20Stock~COMPOSITE_ID_BB_GLOBAL:..BBG000B9XRY4&sort=EXCH_CODE).
 ![image](https://github.com/saeed349/quant_infra/assets/17119819/2df1edae-0d14-4f11-a2dc-373c8f2292a0)
 
+Even FIGI is not a perfect solution, FIGI as standard came around 2010 so most of the mapping prior that is not perfect. A well used identifier at the Trading level is SEDOL + Exchange symbol as it overcomes a few issues FIGI has. But unfortunately SEDOL is not free and most affordable data vendors don't provide and those who provide has licensing agreement with LSE (London Stock Exchange) or needs the end client to have an agreement. 
+
 ### Few examples showing the significance of having the right set of identifiers and knowledge of entities.
 #### Dual Listings
 Alphabet Inc.
@@ -99,6 +101,7 @@ Ferrari and Shell are good examples of this. Ferrari is Listed in both New York 
 One example of a company that changed its ticker symbol after a merger is DowDuPont Inc. In 2017, Dow Chemical and DuPont merged to form DowDuPont. Following the completion of the merger, DowDuPont underwent a restructuring and subsequently split into three separate companies: Dow Inc., DuPont de Nemours, Inc., and Corteva Inc. Each of these new entities has its own unique ticker symbol on the stock market. This is a common occurrence in mergers and demergers, where the resulting companies often adopt new ticker symbols reflecting their changed corporate identities.
 
 # Trading Universe
+
 Type of shares - Dual listings - Multiple listings - Selecting primary listing - Market Cap - Dollar Volume traded.
 
 
