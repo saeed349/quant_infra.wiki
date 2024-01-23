@@ -67,5 +67,7 @@ There are multiple use for this data, you could use this for alpha research but 
 Ticker is what most people are used to using, but this is a nomenclature that mostly defined by the exchanges and it changes from venue to venue. 
 To give a recent example when Facebook changed it name to Meta the trading ticker also changed, but that doesn't mean we have to treat this as a different time series as nothing changed other than the name. So for these reasons ticker is the least effective way of identifying a security. And top of that there are multiple levels at which an entity/security could be identified at and a common flow is as follows.
 ![image](https://github.com/saeed349/quant_infra/assets/17119819/35b2116f-0a28-4452-880b-7ed16d1b56f4)
-
+<p align="center">
+  <img src="https://github.com/saeed349/quant_infra/assets/17119819/35b2116f-0a28-4452-880b-7ed16d1b56f4" alt="Sublime's custom image"/>
+</p>
 
