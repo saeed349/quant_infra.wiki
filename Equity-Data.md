@@ -66,6 +66,42 @@ There are multiple use for this data, you could use this for alpha research but 
 # Choosing the right identifier
 Ticker is what most people are used to using, but this is a nomenclature that mostly defined by the exchanges and it changes from venue to venue. 
 To give a recent example when Facebook changed it name to Meta the trading ticker also changed, but that doesn't mean we have to treat this as a different time series as nothing changed other than the name. So for these reasons ticker is the least effective way of identifying a security. And top of that there are multiple levels at which an entity/security could be identified at and a common flow is as follows.
+
 ![image](https://github.com/saeed349/quant_infra/assets/17119819/35b2116f-0a28-4452-880b-7ed16d1b56f4)
-<div style="text-align:center"><img src="https://github.com/saeed349/quant_infra/assets/17119819/35b2116f-0a28-4452-880b-7ed16d1b56f4" /></div>
+A legal entity could be a conglomerate that multiple portfolio companies and we could assign Company ID for each and these could be public or private companies and so is the main entity. If the portfolio Company is traded and listed in multiple countries then we assign a Security ID for these securities and finally in each countries there could be multiple exchanges where they are being traded so we would need a Trading Item ID. From a pure execution point of view Trading Item ID is what matters, but from an analysis point of view all the above levels are very important. For example, the fundamentals of a company could be obtained at the Company ID level where that same fundamental is applicable at multiple Security ID levels if they are traded at different countries. 
+
+Entity relationships can get very complicated and fortunately there are some good standard identifiers that we can use for our strategies. The most popular ones are FIGI, ISIN, CUSIP, SEDOL are the most popular ones and each major vendor have their own entity mapping ids and most of them lets you seamlessly map from their to these famous 4. The same goes for Quantconnect in our project, we have chosen FIGI as our base identifier and using FIGI we are connecting to Quantconnects identifier called the [Symbol](https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/security-identifiers).
+Now why FIGI, here are my reasons
+* FIGI is co-owned by Bloomberg and its open. So you can easily look up the current [FIGIs](https://www.openfigi.com/).
+* ISIN, CUSIP and SEDOL are all owned by different organizations and there's a licensing agreement. And even part of FIGI is not completely free. 
+* If you are a Bloomberg terminal user (which most institutions are) and if you are using ESMX which is Bloomberg Execution services which is a portal to the sell-side, things get much easier if you use FIGI. 
+* And most important reason, Polygon provides FIGI. 
+
+Now even if we are using FIGI, we have FIGI at different hierarchies just like other identifiers.
+![image](https://github.com/saeed349/quant_infra/assets/17119819/1709d1a7-5a88-4cb3-8eaf-ba0686533a05)
+What we are interested in the case of US cash equities is the composite FIGI as Quantconnect lets you traverse all these 4 identifiers to their Symbol for easy connection to their rest of their datasets and it automatically sends to the right venue based on the broker. Here composite FIGI is at the Security ID level in our above hierarchy. Below is an snippet from openFIGI that shows the composite FIGI and different Trading level FIGI for the ticker APPL and you can check it out using this [link](https://www.openfigi.com/search#!?simpleSearchString=Apple%20Inc&page=1&filters=NAME:..APPLE%20INC~SECURITY_TYP:..Common%20Stock~COMPOSITE_ID_BB_GLOBAL:..BBG000B9XRY4&sort=EXCH_CODE).
+![image](https://github.com/saeed349/quant_infra/assets/17119819/2df1edae-0d14-4f11-a2dc-373c8f2292a0)
+
+### Few examples showing the significance of having the right set of identifiers and knowledge of entities.
+#### Dual Listings
+Alphabet Inc.
+2004 - IPO with ticker GOOG
+2015 - Dual Listings based on class of shares, ticker GOOG becomes GOOGL.
+2015 - The company changed its name from Google to Alphabet. 
+During this change, not only the tickers but the 4 identifiers could also change, so its important to have an entity mapping in place. 
+Since there are 2 securities from the same underlying, if we don't remove in our universe selection algorithm, we would have unwanted exposure to certain entities.
+
+#### Multiple Listings
+Certain companies have listings in multiple countries and therefore its important to understand which one is the primary listing. This is important if you are running a Global strategy. 
+Ferrari and Shell are good examples of this. Ferrari is Listed in both New York and Milan. Shell is listed in Amsterdam, London and New York.  
+
+#### Mergers, Acquisition and delisting
+One example of a company that changed its ticker symbol after a merger is DowDuPont Inc. In 2017, Dow Chemical and DuPont merged to form DowDuPont. Following the completion of the merger, DowDuPont underwent a restructuring and subsequently split into three separate companies: Dow Inc., DuPont de Nemours, Inc., and Corteva Inc. Each of these new entities has its own unique ticker symbol on the stock market. This is a common occurrence in mergers and demergers, where the resulting companies often adopt new ticker symbols reflecting their changed corporate identities.
+
+# Trading Universe
+Type of shares - Dual listings - Multiple listings - Selecting primary listing - Market Cap - Dollar Volume traded.
+
+
+
+
 
