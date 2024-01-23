@@ -1,3 +1,1 @@
-Welcome to the quant_infra wiki!
-
-[google](google.com)
+![](https://github.com/saeed349/Microservices-Based-Algorithmic-Trading-System/blob/master/public/images/architecture-cloud.png)
