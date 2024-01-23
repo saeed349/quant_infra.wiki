@@ -25,20 +25,40 @@ And I have ordered them so that the most important ones are first.
 
 ### Market price data
 OHLC EOD data with volume, intraday OHLCV data can be also be included in this part. 
-For institutional clients, making sure that volume is accurate at different levels is important and evaluating the vendors and comparing there numbers is critical part of choosing this dataset. For example, EMEA there are multiple companies (entities) that have listings in multiple countries.
+For institutional clients, making sure that volume is accurate at different levels is important and evaluating the vendors and comparing their numbers is critical part of choosing this dataset. For example, in multiple EMEA domiciled companies (entities) that have listings in multiple countries.
 Ferrari and Shell are good examples of this. Ferrari is Listed in both New York and Milan. Shell is listed in Amsterdam, London and New York.  
-So based on your strategy, you might want to consider which volume is important for you, maybe its at the entity level that matters or maybe its a the trading venue level. In this project we are using the pricing data from polygon
+So based on your strategy, you might want to consider which volume is important for you, maybe its at the entity level that matters or maybe its a the trading venue level. In this project we are using the pricing data from [polygon](https://polygon.io/).
 
 ### Reference data.
 Market cap, security identifiers, primary exchange, type of instrument (common share, ADR etc..), currently active or not. 
+Its important that dataset is point in time so that we know things like which identifier was valid at each point, whether a stock is delisted or not. I have more examples in the below section that shows the importance of this. We are using [polygon](https://polygon.io/) for this dataset, but we are heavily relying on Quantconnects [security master](https://www.quantconnect.com/data/quantconnect-us-equity-security-master) for operations.
 
 ### Corporate action
 Stock splits, dividends, mergers and acquisitions, rights issues and spin-offs. 
-Having total return (capital gains as well as cash distributions such as dividends) is very critical for analyzing strategies with overnight positions.
+Having total return (capital gains as well as cash distributions such as dividends) is very critical for analyzing strategies with overnight positions. Here I am going with what Quantconnect provides as well. 
 
 ### Trading Calendar
 Public holidays, market holidays, market session timing, expirations etc..
 
 ### Security master
 You can think of this as powerful database/table to store an assortment of vital reference data and instrument. This is most often a derived datasets from the various other datasets and its very hard to come to one definition of security master, if you are looking from a front office/trading perspective it could be dataset that you can use for connecting your core datasets and alternative datasets, from a middle or back office perspective it could be way to marry the position and trade information from front office to the back office operations. Some vendors do provide variations of this and sometimes even a extensive cross reference datasets that has detailed information about the securities. 
-This can be considered as the central 
+Here I am going with what Quantconnect provides as well. 
+
+### Sector classification
+As the name suggests, this dataset contains information about the sector and industry in which the company falls into. Like the identifiers, there are standards to this datasets and all of them are owned by different organizations (govt and private). 
+A few popular ones are
+* SIC - Occupational Safety and Health Administration (US)
+* NAICS - US Census Bureau (US)
+* ANZSIC - Australian Bureau of Statistics.
+* NACE - EU
+* ICB - London Stock Exchange
+* GICS - Owned by S&P global and MSCI.
+
+Polygon provides SIC and Quantconnect has it from MorningStar. Now this dataset has application at different parts of the process starting from using this for diversification/risk in the strategy building to the back office processes. But where I have seen it been used the most is in standardized reporting and for connecting other datasets. For example, if you are risk manager in the credit risk team of a sell-side bank and if you are hedge fund counterparties are reporting their exposures using different standards, its very hard to do an apple to apple comparison. And the same goes with choosing alternative datasets as well, some vendors choose might provide industry level metrics based on a specific standard, so we would need that to connect it to our universe or portfolio. So the idea is choosing what's most popular and from my experience its GICS. 
+
+### Fundamental data
+This includes data from the balance sheet, income statement, ratios and other company reported metrics. This dataset is the very tricky dataset and most vendors out don't have any real PIT dataset for this. Restatements and errors are a common in company reported metrics, so its based on your strategy you need to decide what characteristics are important. Also a lot of effort goes from the vendors side into standardizing these metrics as well. Even though Polygon provides a version of this I decided to go along with what [Quantconnect](https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/morningstar/us-fundamental-data) provides which is from MorningStar.
+[Here's](https://www.spglobal.com/marketintelligence/en/news-insights/research/point-in-time-vs-lagged-fundamentals) a great report from S&P global about the difference between PIT and Lagged PIT data. Also S&P is one of the few vendors that I have seen that provides some good quality PIT global fundamental [datasets](https://www.spglobal.com/marketintelligence/en/solutions/fundamental-data). 
+
+### Tick data 
+There are multiple use for this data, you could use this for alpha research but I have seen it been used most at the execution side and for post trade analysis like transactional cost analysis and calculating VWAP. Polygon provide both trade and quotes (NBBO) from SIP feed. Another popular vendor that's used in this space is [Tickdata](https://www.tickdata.com/) and fortunately Quantconnect provides this dataset for US cash indices (taking away the pain of integrating Tickwrite).
