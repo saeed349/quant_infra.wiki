@@ -1,4 +1,4 @@
-* [Intro](https://github.com/saeed349/quant_infra/wiki/Intro)
+* [Intro](https://github.com/saeed349/quant_infra/wiki/Home)
 * [Core Equity Datasets](https://github.com/saeed349/quant_infra/wiki/Core-Equity-Datasets)
 * [Data Warehouse](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
 * [Airflow](https://github.com/saeed349/quant_infra/wiki/Airflow)*
