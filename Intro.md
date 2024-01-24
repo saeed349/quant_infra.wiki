@@ -36,5 +36,6 @@ While it's undoubtedly feasible to achieve faster results in languages like C++,
 Writing these operations in Python also offers the substantial benefit of facilitating a seamless transition to other distributed computing frameworks, such as Modin, with minimal intervention in the future.
 
 # High Level Architecture
-![image](https://github.com/saeed349/quant_infra/assets/17119819/e03ea0ef-3099-4784-9bc9-8dc14bfe0bc2)
+![image](https://github.com/saeed349/quant_infra/assets/17119819/9c6f6010-6eeb-4de1-bd8a-30283deaaa79)
+
 
