@@ -131,3 +131,85 @@ BBG000B9XRY4 | 1/19/23   0:00 | 1/19/23   0:00 | -0.25 | st_eq_ls_1
 </body>
 
 </html>
+
+I have another strategy that doesn't align with the Algorithm Framework since it requires implementing a somewhat intricate order structure for each position, akin to a bracket order. In such scenarios, I structure the signal data as outlined below to meet the strategy's specific needs. Fortunately, the Quantconnect platform is adaptable enough to accommodate the structural nuances of most strategies I've contemplated.
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/saeed/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/saeed/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl68
+	{mso-number-format:"m\/d\/yy\\ h\:mm\;\@";}
+-->
+</style>
+</head>
+
+<body link="#0563C1" vlink="#954F72">
+
+
+symbol | signal_timestamp | timestamp | direction | entry_type | entry_price | stop_loss | take_profit | signal_id | strategy_id | position_status
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+BBG000B9XRY4 | 1/19/23 4:00 | 1/19/23 0:00 | buy | market |   | 200 | 180 | a94a8fe5ccb19ba61c4c0873d391e987982fbbd3 | st_eq_pat_1 | FALSE
+
+
+
+</body>
+
+</html>
+
+One of the significant challenges in developing signals outside the backtester lies in the potential for look-ahead biases. Here are some practices that have proven effective for me:
+
+- I employ the same Quantconnect strategy for both backtesting and live trading, utilizing identical signal table structures in both scenarios.
+- I conduct point-in-time tests on the pipelines generating signals. For instance, I choose a timestamp in the past, threshold all upstream tables to that timestamp, and then generate signals. Missing data, data mismatches, and discrepancies from batch runs serve as red flags. Automation of these tests is also feasible.
+
+When implementing strategies using fundamental data within the Algorithm Framework, I prefer running them on Quantconnect Cloud and integrating external signals via REST-API. This is mainly because procuring, maintaining, and developing downstream business logic for local fundamental data is more challenging than it may seem. I have played around quite a bit with S&P and Factset fundamental data at work and there's some effort in building out all the business logics, so if battle-tested data is readily available, I opt for that route.
+
+For strategies based on price and alternative data, especially in markets not supported by the Quantconnect Cloud platform, I prefer running the strategy locally on LEAN CLI. However, for supported markets, I conduct backtests on the Cloud platform to obtain more accurate and quicker results. The Quantconnect ecosystem, with its remarkable flexibility and customizability, accommodates a diverse range of applications seamlessly. The effective support system is noteworthy; even with the lowest support tier (bronze), a support inquiry about a broker integration bug was addressed promptly, posted on GitHub within two days, and resolved with a pull request the following week.
+
+In the outlined workflow, logs and order files from live executions and backtests are ingested into the Opensearch database (a fork of Elasticsearch). Quantconnect strategies are designed to pass signal_ids or strategy_ids as tags to orders. Leveraging logs and order files and given the signal_ids makes it easy to build position-level information, facilitating the creation of live dashboards on Opensearch (Kibana) and Dash. Additionally, a process updates signal tables with order and position status, ensuring easy recovery of a strategy state if it stops midway or reset its state.
+
+I have recently experimented with using the Quantconnect platform for discretionary trading using the above setup. The setup for executing trades simplifies post-trade analysis and reporting processes significantly. For instance, obtaining intraday equity curves, a challenging task with most retail brokers, becomes straightforward with control over logging in place.
