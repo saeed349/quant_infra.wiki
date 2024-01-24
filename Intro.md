@@ -52,3 +52,82 @@ Writing these operations in Python also offers the substantial benefit of facili
 8. All logs, including live trading and backtesting logs, as well as order files from QuantConnect, are loaded, parsed, and visualized in AWS OpenSearch (analogous to ELK stack) with Filebeats as the shipper.
 9. Plotly Dash is employed for visualization and charting in discretionary trading.
 10. Slack serves as the reporting and alert platform. All Airflow DAG success statuses are reported here, and signal, trading, and risk/performance PDF reports are generated and distributed via Slack as well.
+
+Looking at the diagram above, one might observe that there are a few key components missing—questions arise about the presence of optimizers, OMS, risk framework/engines, reconciliation setup, and backoffice systems. In the realm of my personal research and trading, Quantconnect addresses all the fundamental requirements. It covers the basic aspects such as optimizers for both [strategy parameters](https://www.quantconnect.com/docs/v2/cloud-platform/optimization/strategies) and [portfolio](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/portfolio-construction/supported-optimizers), a comprehensive [risk management framework](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/risk-management/supported-models), and reporting functionalities for both [backtest](https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/report) and [live](https://www.quantconnect.com/docs/v2/cloud-platform/live-trading/results) trading.
+
+However, it is acknowledged that for a real fund or a startup fund, certain crucial components become imperative and the operations involve integrating with external entities like clients, prime brokers, fund administrators, audit teams, and more. The startup fund I am currently consulting for recognizes these requirements and plans to utilize [Enfusion](https://www.enfusion.com/) for their back/middle office operations. Notably, Quantconnect stands out in its ability to cater to both retail traders and the institutional space. Its low-latency infrastructure, integrations with popular trading venues, and a low barrier of entry create a compelling use case for funds. Additionally, the platform's great community fosters an excellent environment for retail traders and emerging quants to thrive. In essence, it forms a dynamic ecosystem where a symbiotic relationship between the retail and institutional crowds is facilitated by the open platform and the remarkable team at Quantconnect.
+
+![image](https://github.com/saeed349/quant_infra/assets/17119819/ef3d6197-6f80-4cf4-922c-1678a8776580)
+
+As mentioned earlier, data undergoes processing to generate signals, and if machine learning models are part of the strategy, their inferences are stored in the warehouse. These inferences are then further processed into trading signals. Subsequently, these signals are dispatched to the strategy, either through a REST API (leveraging AWS Lambda) for Quantconnect Cloud or via the data warehouse's Python package for Quantconnect Lean (via [QC Download](https://www.quantconnect.com/docs/v2/cloud-platform/api-reference/downloading-data)).
+
+In a typical Equity Long-Short strategy with a rebalancing window, the signals or portfolio weights can be passed into the [Alpha model](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/alpha/key-concepts) within the strategy. This is achieved using the [Algorithm Framework](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/overview). I highly recommend designing equity strategies with the Algorithm Framework, which provides numerous options for customizing risk models, execution models, portfolio construction and optimization models, among other features. It is analogous to the Zipline Pipeline from the Quantopian platform, which, like Quantconnect, was a revolutionary platform.
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/saeed/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/saeed/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl68
+	{mso-number-format:"m\/d\/yy\\ h\:mm\;\@";}
+-->
+</style>
+</head>
+
+<body link="#0563C1" vlink="#954F72">
+
+
+symbol | signal_timestamp | timestamp | signal | strategy_id
+-- | -- | -- | -- | --
+BBG000N9MNX3 | 1/19/23 0:00 | 1/19/23 0:00 | 0.2 | st_eq_ls_1
+BBG000BWQYZ5 | 1/19/23 0:00 | 1/19/23 0:00 | 0.3 | st_eq_ls_1
+BBG000BPH459 | 1/19/23 0:00 | 1/19/23 0:00 | -0.25 | st_eq_ls_1
+BBG000B9XRY4 | 1/19/23   0:00 | 1/19/23   0:00 | -0.25 | st_eq_ls_1
+
+
+
+</body>
+
+</html>
