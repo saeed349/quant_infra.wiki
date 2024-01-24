@@ -5,5 +5,5 @@
 * [Data Ingestion Pipeline](https://github.com/saeed349/quant_infra/wiki/Data-Ingestion-Pipeline)
 * [Security](https://github.com/saeed349/quant_infra/wiki/Security)
 * [Machine Learning](https://github.com/saeed349/quant_infra/wiki/Machine-Learning)
-* [Cost](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
+* [Cost](https://github.com/saeed349/quant_infra/wiki/Cost)
 * [Project Management](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
