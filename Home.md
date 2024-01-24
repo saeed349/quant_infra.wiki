@@ -6,9 +6,9 @@ In 2019, my exploration took a systematic turn as I ventured into testing and ru
 
 The objectives for this setup were pretty straightforward:
 
-* Be able to ingest and conduct quantitative research on wide range of market and alternative datasets (structured and unstructured).
-* Perform complex computations on large and diverse datasets.
-* Execute deep learning, reinforcement learning agents, and intricate simulations.
+* Be able to ingest and wrangle a wide range of market and alternative datasets (structured and unstructured).
+* Perform complex computations on these datasets.
+* Implement deep learning models, reinforcement learning agents, and intricate simulations.
 * Backtest strategies and transition these strategies into production with ease.
 * Being able to run fully systematic strategies on US Cash Equities.
 * Built tools, reports and alerts to help me with discretionary trading.
