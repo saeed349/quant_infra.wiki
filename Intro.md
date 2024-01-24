@@ -213,3 +213,13 @@ For strategies based on price and alternative data, especially in markets not su
 In the outlined workflow, logs and order files from live executions and backtests are ingested into the Opensearch database (a fork of Elasticsearch). Quantconnect strategies are designed to pass signal_ids or strategy_ids as tags to orders. Leveraging logs and order files and given the signal_ids makes it easy to build position-level information, facilitating the creation of live dashboards on Opensearch (Kibana) and Dash. Additionally, a process updates signal tables with order and position status, ensuring easy recovery of a strategy state if it stops midway or reset its state.
 
 I have recently experimented with using the Quantconnect platform for discretionary trading using the above setup. The setup for executing trades simplifies post-trade analysis and reporting processes significantly. For instance, obtaining intraday equity curves, a challenging task with most retail brokers, becomes straightforward with control over logging in place.
+
+In the subsequent sections, I have specified the links to the detailed explanation about the datasets used and the infrastructure.
+[Core Equity Datasets](https://github.com/saeed349/quant_infra/wiki/Equity-Data)
+[Data Warehouse](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
+[Airflow](https://github.com/saeed349/quant_infra/wiki/Airflow)
+[Data Ingestion Pipeline](https://github.com/saeed349/quant_infra/wiki/Data-Ingestion-Pipeline)
+[Security](https://github.com/saeed349/quant_infra/wiki/Security)
+[Machine Learning](https://github.com/saeed349/quant_infra/wiki/Machine-Learning)
+[Cost](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
+[Project Management](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
