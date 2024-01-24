@@ -75,37 +75,43 @@ Now why FIGI, here are my reasons
 
 Now even if we are using FIGI, we have FIGI at different hierarchies just like other identifiers.
 <p align="center">
-  <img src="https://github.com/saeed349/quant_infra/assets/17119819/1709d1a7-5a88-4cb3-8eaf-ba0686533a05" alt="Sublime's custom image"/ style="width:200px;">
+  <img src="https://github.com/saeed349/quant_infra/assets/17119819/1709d1a7-5a88-4cb3-8eaf-ba0686533a05" alt="drawing" style="width:100px;">
 </p>
-![image](https://github.com/saeed349/quant_infra/assets/17119819/1709d1a7-5a88-4cb3-8eaf-ba0686533a05)
-What we are interested in the case of US cash equities is the composite FIGI as Quantconnect lets you traverse all these 4 identifiers to their Symbol for easy connection to their rest of their datasets and it automatically sends to the right venue based on the broker. Here composite FIGI is at the Security ID level in our above hierarchy. Below is an snippet from openFIGI that shows the composite FIGI and different Trading level FIGI for the ticker APPL and you can check it out using this [link](https://www.openfigi.com/search#!?simpleSearchString=Apple%20Inc&page=1&filters=NAME:..APPLE%20INC~SECURITY_TYP:..Common%20Stock~COMPOSITE_ID_BB_GLOBAL:..BBG000B9XRY4&sort=EXCH_CODE).
+What we are interested in the case of US cash equities is the composite FIGI and Quantconnect lets you traverse all these 4 identifiers (FIGI, ISIN, CUSIP, SEDOL) to their Symbol for easy connection to their rest of their datasets and it automatically sends to the right venue based on the broker. Here composite FIGI is at the Security ID level in our above hierarchy. Below is an snippet from openFIGI that shows the composite FIGI and different Trading level FIGI for the ticker APPL.
+
 ![image](https://github.com/saeed349/quant_infra/assets/17119819/2df1edae-0d14-4f11-a2dc-373c8f2292a0)
 
-Even FIGI is not a perfect solution, FIGI as standard came around 2010 so most of the mapping prior that is not perfect. A well used identifier at the Trading level is SEDOL + Exchange symbol as it overcomes a few issues FIGI has. But unfortunately SEDOL is not free and most affordable data vendors don't provide and those who provide has licensing agreement with LSE (London Stock Exchange) or needs the end client to have an agreement. 
+Even FIGI is not a perfect solution, FIGI as standard came around 2010 so most of the mapping prior that is not perfect. A well used identifier at the Trading level is SEDOL + Exchange symbol as it overcomes a few issues FIGI has. But unfortunately SEDOL is not free those who provide has licensing agreement with LSE (London Stock Exchange) or needs the client to have an agreement with LSE. 
 
 ### Few examples showing the significance of having the right set of identifiers and knowledge of entities.
 #### Dual Listings
 Alphabet Inc.
+
 2004 - IPO with ticker GOOG
+
 2015 - Dual Listings based on class of shares, ticker GOOG becomes GOOGL.
+
 2015 - The company changed its name from Google to Alphabet. 
-During this change, not only the tickers but the 4 identifiers could also change, so its important to have an entity mapping in place. 
+
+During this change, not only the tickers but the major identifiers could also change, so its important to have an entity mapping in place. 
+
 Since there are 2 securities from the same underlying, if we don't remove in our universe selection algorithm, we would have unwanted exposure to certain entities.
 
 #### Multiple Listings
 Certain companies have listings in multiple countries and therefore its important to understand which one is the primary listing. This is important if you are running a Global strategy. 
-Ferrari and Shell are good examples of this. Ferrari is Listed in both New York and Milan. Shell is listed in Amsterdam, London and New York.  
+Ferrari and Shell are good examples of this. Ferrari is Listed in both New York and Milan (primary) . Shell is listed in Amsterdam, London (primary) and New York.  
 
 #### Mergers, Acquisition and delisting
-One example of a company that changed its ticker symbol after a merger is DowDuPont Inc. In 2017, Dow Chemical and DuPont merged to form DowDuPont. Following the completion of the merger, DowDuPont underwent a restructuring and subsequently split into three separate companies: Dow Inc., DuPont de Nemours, Inc., and Corteva Inc. Each of these new entities has its own unique ticker symbol on the stock market. This is a common occurrence in mergers and demergers, where the resulting companies often adopt new ticker symbols reflecting their changed corporate identities.
+One example of a company that changed its ticker after a merger is DowDuPont Inc. In 2017, Dow Chemical and DuPont merged to form DowDuPont. Following the completion of the merger, DowDuPont underwent a restructuring and subsequently split into three separate companies: Dow Inc., DuPont de Nemours, Inc., and Corteva Inc. Each of these new entities has its own unique ticker symbol on the stock market. This is a common occurrence in mergers and demergers, where the resulting companies often adopt new ticker symbols reflecting their changed corporate identities.
 
 # Trading Universe
-Now that we have defined all our datasets, one of the first step in trading most long short strategies is creating a defining universe of stocks in which you can run your strategies on. And the criteria is often selecting most liquid stocks with above a certain market capitalization and ideally we would have a universe defined at the beginning of each month going back to the complete history we are interested in a point in time manner. A very rudimentary selection process is
-1. Everyday in the US equity market there are more than 10K symbols that are trading in the stock asset class. Out of there are common stock, ETF, ADR, Warrants, Rights and in our case we are only interested in single names, so common stock. 
-2. Then we need to select the primary listings (relevant more in foreign markets) and dual listings.
+Now that we have defined all our datasets, one of the first step in trading most long short strategies is defining a universe of stocks in which you can run your strategies on. And the criteria is often involves selecting most liquid stocks with certain market capitalization threshold. Ideally we would have a universe defined at the beginning of each month going back to the complete history we are interested in a point in time manner. A very rudimentary selection process is
+1. Everyday in the US equity market there are more than 10K symbols that are trading in the stock asset class. Out of there are common stock, ETF, ADR, Warrants, Rights etc.. and in our case we are only interested in single names, so common stock. 
+2. Then we need to select the primary listings (relevant more in foreign markets) and remove dual listings.
 3. Once we have that we can filter by market cap, eg: 100mn USD cutoff.
 4. And later we filter on the average dollar volume (closing price multiplied by total volume trader) over the last n number of days to make sure we are only selecting liquid instruments, eg: 1mn USD cutoff.
-Quantconnect [algorithm framework](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/overview) has even more advanced universe definition methods and would encourage you define that in your final strategy. But you can also define the above as course universe definition in your warehouse as an upstream process before calculating custom indicators or signals on a universe of stocks. 
+
+Quantconnect [algorithm framework](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/overview) has even more advanced universe definition methods and would encourage you define that in your final strategy. But you can also define the above as course universe definition in your pipeline as an upstream process before calculating custom indicators or signals on a universe of stocks. 
 
 ### Some other commonly used datasets for cash equity strategies
  * Analyst estimates (detailed and consensus).
@@ -117,27 +123,35 @@ Quantconnect [algorithm framework](https://www.quantconnect.com/docs/v2/writing-
  * Options data
 
 ### Alternative data
-This is where the edge (or alpha) mostly lies and having worked in multiple data strategy teams over the years one thing I have learned is that time is money and being to iterate over ideas and datasets as quickly as possible is an important KPI of a successful data strategy initiative.
-And there are multiple aspects to a successful alternative data strategy process and here are few of those. 
-* Data Scouting - who are your partners, how often you meet with them, How do you maintain and grow that relationship.
-* Data evaluation and onboarding process - how long does it take you from identifying a potential dataset to testing it and what are the legal and compliance process involved in it and how can we expedite these processes.
-* Data engineering - how long does it take to integrate the dataset. 
-* Cross reference dataset - having a rich cross reference dataset makes it easier to integrate a wide range of alternative datasets.
+This is where the edge (or alpha) primarily resides. Drawing from my experience in various data strategy teams over the years, I've learned that time is money, and the ability to iterate over ideas and datasets swiftly is a crucial KPI for measuring the success of a data strategy initiative.
+
+Several aspects contribute to a successful alternative data strategy process, and here are a few key considerations:
+
+- **Data Scouting:** Focus on identifying partners, maintaining regular meetings, expanding your partner network, and nurturing those relationships.
+
+- **Data Evaluation and Onboarding Process:** Assess the duration it takes to move from identifying a potential dataset to testing it. Understand the legal and compliance processes involved and explore ways to expedite these procedures.
+
+- **Data Engineering:** Evaluate the efficiency of integrating a new dataset into your system.
+
+- **Cross-reference Dataset:** A robust cross-reference dataset simplifies the integration of a diverse range of alternative datasets.
 
 ### Other Vendors
 * [Databento](https://databento.com/)
+
 Have a very unique pricing model that's by usage and opens up a lot of institutional grade datasets to retail traders.
- * CME Futures pricing dataset
- * NASDAQ TotalView - full order book data for equities.
+ - CME Futures pricing dataset
+ - NASDAQ TotalView - full order book data for equities.
 
 * [Intrinio](https://intrinio.com)
-Expensive than Polygon, but have more offerings and aimed at institutional investors. Has data sharing via Snowflake as an option. 
+
+Expensive than Polygon, but have more offerings, aimed at institutional investors. Has data sharing via Snowflake as an option. 
 
 * [Kibot](https://www.kibot.com/buy.aspx)
-Really cheap futures and equities pricing dataset, both EOD and intraday.
+
+Cheap futures and equities pricing dataset, both EOD and intraday.
 
 ### Institutional Vendors
-For all the core datasets mentioned in the beginning of this page, here are the most popular vendors in the institutional space that offers most of these datasets. The pricing of datasets from these vendors runs in the hundreds of thousands of dollars per year and for that reason its out of question for the retail clients. 
+For all the core datasets mentioned in the beginning of this page, here are the most popular vendors in the institutional space that offers most of these datasets. The pricing of datasets from these vendors runs in the hundreds of thousands of dollars per year and for that reason its out of question for most retail clients. 
 * Bloomberg
 * S&P Global
 * Refinitiv
