@@ -23,7 +23,6 @@ Below is a compilation of crucial datasets essential for commencing systematic t
 * Tick trade data (for TCA). 
 
 ### Market price data
-Certainly, here's a refined version of the paragraph:
 Include OHLC EOD data with volume and intraday OHLCV data in this section. For institutional clients, ensuring accurate volume information at different levels is crucial. Evaluating vendors and comparing their numbers is a critical part of selecting this dataset, especially when dealing with EMEA-domiciled companies listed in multiple countries. Notable examples include Ferrari and Shell, both of which are listed on various international exchanges. Ferrari, for instance, is listed in both New York and Milan, while Shell is listed in Amsterdam, London, and New York. Depending on your strategy, you may need to consider whether entity-level volume or trading venue-level volume is more important. In this project, we utilize pricing data from [Polygon](https://polygon.io/).
 
 ### Reference data.
@@ -98,7 +97,7 @@ During this change, not only the tickers but the major identifiers could also ch
 Since there are 2 securities from the same underlying, if we don't remove in our universe selection algorithm, we would have unwanted exposure to certain entities.
 
 #### Multiple Listings
-Certain companies have listings in multiple countries and therefore its important to understand which one is the primary listing. This is important if you are running a Global strategy. 
+Certain companies have listings in multiple countries and therefore its important to understand which one is the primary listing. This is important if you are running a Global strategy as you don't unwanted exposure to one entity. 
 Ferrari and Shell are good examples of this. Ferrari is Listed in both New York and Milan (primary) . Shell is listed in Amsterdam, London (primary) and New York.  
 
 #### Mergers, Acquisition and delisting
