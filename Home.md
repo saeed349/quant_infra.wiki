@@ -223,7 +223,7 @@ I have recently experimented with using the Quantconnect platform for discretion
 
 In the subsequent sections, I have specified the links to the detailed explanation about the datasets used and the infrastructure.
 - [Core Equity Datasets](https://github.com/saeed349/quant_infra/wiki/Core-Equity-Datasets)
-- [Data Warehouse](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
+- [Data-Warehouse-and-Data-Store](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse-and-Data-Store)
 - [Airflow](https://github.com/saeed349/quant_infra/wiki/Airflow)
 - [Data Ingestion Pipeline](https://github.com/saeed349/quant_infra/wiki/Data-Ingestion-Pipeline)
 - [Security](https://github.com/saeed349/quant_infra/wiki/Security)
