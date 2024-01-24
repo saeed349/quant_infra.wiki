@@ -29,8 +29,12 @@ I am using data from three distinct vendors to generate a signal for constructin
 Say I have to compute an indicator/feature for every stock in the US cash equity universe of 5000 active common stocks. I am not referring to common technical indicators, but something where you have to use packages like pandas, Scipy, numpy and it’s a nightmare to implement in SQL or Pyspark and your only option is Python.  
 * To give a few examples of such operations from literature
   * Implementing pattern matching algorithm in Andrew Lo's [paper](https://www.cis.upenn.edu/~mkearns/teaching/cis700/lo.pdf) where we have to run multiple kernel regression and pattern matching algorithm.
-  * Running Fractional differentiation of time-series like in the book "Advances in Financial Machine Learning" by M. Prado. 
-  * Running my RL algorithm
+  * Running Fractional differentiation of time-series like in the book [Advances in Financial Machine Learning](https://www.amazon.in/Advances-Financial-Machine-Learning-Marcos/dp/1119482089) by Dr. Marcos López de Prado.
+  * Running an Reinforcement Learning algorithm like [this](https://github.com/saeed349/Deep-Reinforcement-Learning-in-Trading).
 While it's undoubtedly feasible to achieve faster results in languages like C++, I deliberately chose Python to simplify the process. Python offers a robust set of packages and higher-level libraries for implementing these functions efficiently. The challenge lies in scaling these operations to thousands of tickers, particularly when dealing with lower timeframes or tick data. To address this, Python-centric frameworks like PySpark, Snowpark, Dask, Ray, Modin, and Nvidia GPU acceleration come into play. However, given that our data is already stored in a warehouse, leveraging the provided technology is the optimal approach. Fortunately, UDFs, PandasUDFs, and UDTFs come to the rescue, available in both [Databricks](https://docs.databricks.com/en/udf/python-udtf.html) and [Snowflake](https://docs.snowflake.com/en/developer-guide/snowpark/python/creating-udtfs).
 
 Writing these operations in Python also offers the substantial benefit of facilitating a seamless transition to other distributed computing frameworks, such as Modin, with minimal intervention in the future.
+
+# High Level Architecture
+![image](https://github.com/saeed349/quant_infra/assets/17119819/e03ea0ef-3099-4784-9bc9-8dc14bfe0bc2)
+
