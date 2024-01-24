@@ -19,7 +19,8 @@ Throughout my career, I've had the privilege of collaborating with exceptionally
 
 In larger institutions, standardized infrastructures are common, providing portfolio managers and traders with frameworks to conduct research and develop trading strategies. These systems are highly sophisticated, incorporating a myriad of middle office, back office, and ancillary systems crucial to overall operations. However, the objective here is not to replicate such comprehensive systems. Instead, the focus is on delving into the design and thought process behind a setup that has proven effective for me and few others helping us rapidly and cost effectively iterate over ideas and efficiently transitioning them into production.
 
-## I will also briefly explain 2 use cases that explains the reason why I need an external system outside Quantconnect to do some heavy lifting.
+## Use case
+I will briefly explain 2 use cases that explains the reason why I need an external system outside Quantconnect to do some heavy lifting.
 ### Alternative data use case (hypothetical):
 
 ![image](https://github.com/saeed349/quant_infra/assets/17119819/0e65f250-2854-4266-b8c1-4c892def8f0a)
@@ -51,17 +52,20 @@ Writing these operations in Python also offers the substantial benefit of facili
 6. ETL, ELT, ML model training and inference, strategy deployment & management are all managed using a self-hosted Airflow on AWS EC2.
 7. Data Warehouse to QuantConnect Cloud data transfer and AWS resource management are handled using AWS Lambda.
 8. All logs, including live trading and backtesting logs, as well as order files from QuantConnect, are loaded, parsed, and visualized in AWS OpenSearch (analogous to ELK stack) with Filebeats as the shipper.
-9. Plotly Dash is employed for visualization and charting in discretionary trading.
+9. Plotly Dash is employed for visualization and charting for discretionary trading.
 10. Slack serves as the reporting and alert platform. All Airflow DAG success statuses are reported here, and signal, trading, and risk/performance PDF reports are generated and distributed via Slack as well.
 
+## Other Important Systems
 Looking at the diagram above, one might observe that there are a few key components missing—questions arise about the presence of optimizers, OMS, risk framework/engines, reconciliation setup, and backoffice systems. In the realm of my personal research and trading, Quantconnect addresses all the fundamental requirements. It covers the basic aspects such as optimizers for both [strategy parameters](https://www.quantconnect.com/docs/v2/cloud-platform/optimization/strategies) and [portfolio](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/portfolio-construction/supported-optimizers), a comprehensive [risk management framework](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/risk-management/supported-models), and reporting functionalities for both [backtest](https://www.quantconnect.com/docs/v2/cloud-platform/backtesting/report) and [live](https://www.quantconnect.com/docs/v2/cloud-platform/live-trading/results) trading.
 
 However, it is acknowledged that for a real fund or a startup fund, certain crucial components become imperative and the operations involve integrating with external entities like clients, prime brokers, fund administrators, audit teams, and more. The startup fund I am currently consulting for recognizes these requirements and plans to utilize [Enfusion](https://www.enfusion.com/) for their back/middle office operations. Notably, Quantconnect stands out in its ability to cater to both retail traders and the institutional space. Its low-latency infrastructure, integrations with popular trading venues, and a low barrier of entry create a compelling use case for funds. Additionally, the platform's great community fosters an excellent environment for retail traders and emerging quants to thrive. In essence, it forms a dynamic ecosystem where a symbiotic relationship between the retail and institutional crowds is facilitated by the open platform and the remarkable team at Quantconnect.
 
-![image](https://github.com/saeed349/quant_infra/assets/17119819/ef3d6197-6f80-4cf4-922c-1678a8776580)
+## Feeding signals into Quantconnect
+![image](https://github.com/saeed349/quant_infra/assets/17119819/445d2754-084e-45b6-a88f-cabbadf4f0ea)
 
 As mentioned earlier, data undergoes processing to generate signals, and if machine learning models are part of the strategy, their inferences are stored in the warehouse. These inferences are then further processed into trading signals. Subsequently, these signals are dispatched to the strategy, either through a REST API (leveraging AWS Lambda) for Quantconnect Cloud or via the data warehouse's Python package for Quantconnect Lean (via [QC Download](https://www.quantconnect.com/docs/v2/cloud-platform/api-reference/downloading-data)).
 
+### Signal Examples
 In a typical Equity Long-Short strategy with a rebalancing window, the signals or portfolio weights can be passed into the [Alpha model](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/alpha/key-concepts) within the strategy. This is achieved using the [Algorithm Framework](https://www.quantconnect.com/docs/v2/writing-algorithms/algorithm-framework/overview). I highly recommend designing equity strategies with the Algorithm Framework, which provides numerous options for customizing risk models, execution models, portfolio construction and optimization models, among other features. It is analogous to the Zipline Pipeline from the Quantopian platform, which, like Quantconnect, was a revolutionary platform.
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -202,14 +206,16 @@ BBG000B9XRY4 | 1/19/23 4:00 | 1/19/23 0:00 | buy | market |   | 200 | 180 | a94
 
 </html>
 
+### Preventing biases
 One of the significant challenges in developing signals outside the backtester lies in the potential for look-ahead biases. Here are some practices that have proven effective for me:
 
 - I employ the same Quantconnect strategy for both backtesting and live trading, utilizing identical signal table structures in both scenarios.
 - I conduct point-in-time tests on the pipelines generating signals. For instance, I choose a timestamp in the past, threshold all upstream tables to that timestamp, and then generate signals. Missing data, data mismatches, and discrepancies from batch runs serve as red flags. Automation of these tests is also feasible.
 
+
 When implementing strategies using fundamental data within the Algorithm Framework, I prefer running them on Quantconnect Cloud and integrating external signals via REST-API. This is mainly because procuring, maintaining, and developing downstream business logic for local fundamental data is more challenging than it may seem. I have played around quite a bit with S&P and Factset fundamental data at work and there's some effort in building out all the business logics, so if battle-tested data is readily available, I opt for that route.
 
-For strategies based on price and alternative data, especially in markets not supported by the Quantconnect Cloud platform, I prefer running the strategy locally on LEAN CLI. However, for supported markets, I conduct backtests on the Cloud platform to obtain more accurate and quicker results. The Quantconnect ecosystem, with its remarkable flexibility and customizability, accommodates a diverse range of applications seamlessly. The effective support system is noteworthy; even with the lowest support tier (bronze), a support inquiry about a broker integration bug was addressed promptly, posted on GitHub within two days, and resolved with a pull request the following week.
+For strategies based on price and alternative data, especially in markets not supported by the Quantconnect Cloud platform, I prefer running the strategy locally on LEAN CLI. However, for supported markets, I conduct backtests on the Cloud platform to obtain more accurate and quicker results. The Quantconnect ecosystem, with its remarkable flexibility and customizability, accommodates a diverse range of applications seamlessly. The effective support system is noteworthy; even with the lowest support tier (bronze), a support inquiry from me about a broker integration bug was addressed promptly, posted on GitHub within two days, and resolved with a pull request the following week.
 
 In the outlined workflow, logs and order files from live executions and backtests are ingested into the Opensearch database (a fork of Elasticsearch). Quantconnect strategies are designed to pass signal_ids or strategy_ids as tags to orders. Leveraging logs and order files and given the signal_ids makes it easy to build position-level information, facilitating the creation of live dashboards on Opensearch (Kibana) and Dash. Additionally, a process updates signal tables with order and position status, ensuring easy recovery of a strategy state if it stops midway or reset its state.
 
