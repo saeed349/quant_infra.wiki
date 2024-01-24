@@ -19,7 +19,7 @@ Throughout my career, I've had the privilege of collaborating with exceptionally
 
 In larger institutions, standardized infrastructures are common, providing portfolio managers and traders with frameworks to conduct research and develop trading strategies. These systems are highly sophisticated, incorporating a myriad of middle office, back office, and ancillary systems crucial to overall operations. However, the objective here is not to replicate such comprehensive systems. Instead, the focus is on delving into the design and thought process behind a setup that has proven effective for me and few others helping us rapidly and cost effectively iterate over ideas and efficiently transitioning them into production.
 
-## Use case
+## Use cases
 I will briefly explain 2 use cases that explains the reason why I need an external system outside Quantconnect to do some heavy lifting.
 ### Alternative data use case (hypothetical):
 
