@@ -135,17 +135,17 @@ Several aspects contribute to a successful alternative data strategy process, an
 - **Cross-reference Dataset:** A robust cross-reference dataset simplifies the integration of a diverse range of alternative datasets.
 
 ### Other Vendors
-* [Databento](https://databento.com/)
+#### [Databento](https://databento.com/)
 
 Have a very unique pricing model that's by usage and opens up a lot of institutional grade datasets to retail traders.
  - CME Futures pricing dataset
  - NASDAQ TotalView - full order book data for equities.
 
-* [Intrinio](https://intrinio.com)
+#### [Intrinio](https://intrinio.com)
 
 Expensive than Polygon, but have more offerings, aimed at institutional investors. Has data sharing via Snowflake as an option. 
 
-* [Kibot](https://www.kibot.com/buy.aspx)
+#### [Kibot](https://www.kibot.com/buy.aspx)
 
 Cheap futures and equities pricing dataset, both EOD and intraday.
 
