@@ -6,4 +6,4 @@
 * [Security](https://github.com/saeed349/quant_infra/wiki/Security)
 * [Machine Learning](https://github.com/saeed349/quant_infra/wiki/Machine-Learning)
 * [Cost](https://github.com/saeed349/quant_infra/wiki/Cost)
-* [Project Management](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
+* [Project Management](https://github.com/saeed349/quant_infra/wiki/Project-Management)
