@@ -38,4 +38,17 @@ Writing these operations in Python also offers the substantial benefit of facili
 # High Level Architecture
 ![image](https://github.com/saeed349/quant_infra/assets/17119819/9c6f6010-6eeb-4de1-bd8a-30283deaaa79)
 
-
+1. First, the data is retrieved from vendor APIs and stored in S3, later transferred to a Data Warehouse such as Databricks/Snowflake.
+2. Subsequently, all business logic is executed within the warehouse using SQL, Pyspark/Snowflake. This encompasses various tasks, including but not limited to:
+   - Trading universe selection.
+   - Generating signals from alternative data.
+   - Merging datasets (market and alternative datasets).
+   - Creating features for downstream ML modeling.
+3. ML research and modeling are conducted on bare EC2 machines or Lambda Lab machines with Lambda Stack as the package management layer. Logging, experiment tracking, and resource management are handled through Weights & Biases (hosted). The model is registered and served via Mlflow.
+4. Backtesting is performed in QuantConnect Cloud for supported markets, while for unsupported markets and datasets, backtests are executed locally via QuantConnect Lean CLI.
+5. Live strategies are executed on both the QuantConnect Cloud platform and Lean CLI based on the strategy, market, and resource requirements.
+6. ETL, ELT, ML model training and inference, strategy deployment & management are all managed using a self-hosted Airflow on AWS EC2.
+7. Data Warehouse to QuantConnect Cloud data transfer and AWS resource management are handled using AWS Lambda.
+8. All logs, including live trading and backtesting logs, as well as order files from QuantConnect, are loaded, parsed, and visualized in AWS OpenSearch (analogous to ELK stack) with Filebeats as the shipper.
+9. Plotly Dash is employed for visualization and charting in discretionary trading.
+10. Slack serves as the reporting and alert platform. All Airflow DAG success statuses are reported here, and signal, trading, and risk/performance PDF reports are generated and distributed via Slack as well.
