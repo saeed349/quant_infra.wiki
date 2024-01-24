@@ -15,6 +15,12 @@ Nevertheless, certain aspects favoring Databricks should be noted like data gove
 
 While having multiple options is advantageous for developers, the simplicity and user-friendliness of Snowflake make it a valuable addition to any toolkit. And for this reason I have some of my personal workloads running in Databricks and the one that I have built for my client is based of on Snowflake because a few of the datasets the client was interested in was already available in Snowflake. 
 
+## Interoperability between Snowflake and Databricks
+Databricks is based off on Delta lake architecture and Snowflake has recently started baby steps in this direction and embraced Iceberg format. 
+As a consumer, this is amazing as we can use either platform and quickly use the data in the other platforms. 
+
+I recently migrated a whole bunch of data from Delta lake to Snowflake and the migration process was seamless.  
+
 # Datastore
 I am using [Duckdb](https://duckdb.org/) as the local datastore for this project and here are the following use-cases
 * Persistant storage for pandas dataframe while doing research. Support for pyarrow makes it super fast as well. 
