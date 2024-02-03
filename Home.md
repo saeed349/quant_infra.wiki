@@ -228,5 +228,6 @@ In the subsequent sections, I have specified the links to the detailed explanati
 - [Data Ingestion Pipeline](https://github.com/saeed349/quant_infra/wiki/Data-Ingestion-Pipeline)
 - [Security](https://github.com/saeed349/quant_infra/wiki/Security)
 - [Machine Learning](https://github.com/saeed349/quant_infra/wiki/Machine-Learning)
+- [Data Quality and Governance](https://github.com/saeed349/quant_infra/wiki/Data-Governance-and-Data-Qualitye)
 - [Cost](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
 - [Project Management](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse)
