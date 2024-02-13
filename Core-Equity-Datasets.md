@@ -121,7 +121,7 @@ Quantconnect [algorithm framework](https://www.quantconnect.com/docs/v2/writing-
  * News and sentiment data.
  * Options data
 
-### Alternative data
+## Alternative data
 This is where the edge (or alpha) primarily resides. Drawing from my experience in various data strategy teams over the years, I've learned that time is money, and the ability to iterate over ideas and datasets swiftly is a crucial KPI for measuring the success of a data strategy initiative.
 
 Several aspects contribute to a successful alternative data strategy process, and here are a few key considerations:
