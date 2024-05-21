@@ -1,5 +1,6 @@
 * [Intro](https://github.com/saeed349/quant_infra/wiki/Home)
 * [Core Equity Datasets](https://github.com/saeed349/quant_infra/wiki/Core-Equity-Datasets)
+* [PiT Data Modelling](https://github.com/saeed349/quant_infra/wiki/Point-in-Time-(PiT)-Data)
 * [Data-Warehouse-and-Data-Store](https://github.com/saeed349/quant_infra/wiki/Data-Warehouse-and-Data-Store)
 * [Airflow](https://github.com/saeed349/quant_infra/wiki/Airflow)
 * [Data Ingestion Pipeline](https://github.com/saeed349/quant_infra/wiki/Data-Ingestion-Pipeline)
